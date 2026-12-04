@@ -1,534 +1,578 @@
 
+import re
 import streamlit as st
+from memory import PreferenceMemory
+from retrieval import EventRetriever
 
-# =====================================================
-# 1. PAGE CONFIGURATION
-# =====================================================
+
+# --------------------------------------------------
+# PAGE CONFIGURATION
+# --------------------------------------------------
 
 st.set_page_config(
     page_title="BITS Pilani WILP | Campus AI Assistant",
     page_icon="🎓",
-    layout="wide",
-    initial_sidebar_state="expanded"
+    layout="wide"
 )
 
-# =====================================================
-# 2. CUSTOM CSS
-# =====================================================
+
+# --------------------------------------------------
+# CUSTOM STYLING
+# --------------------------------------------------
 
 st.markdown("""
 <style>
-
-/* PAGE BACKGROUND */
 .stApp {
     background: #f3f6fb;
     color: #263445;
     font-family: "Segoe UI", Arial, sans-serif;
 }
-
-/* MAIN PAGE SPACING */
 [data-testid="stMainBlockContainer"] {
-    max-width: 1600px;
-    padding: 0.45rem 1.1rem 0.35rem 1.1rem !important;
-}
-
-/* HIDE DEFAULT STREAMLIT HEADER AND FOOTER */
-#MainMenu, footer {
-    visibility: hidden;
-}
-
-header {
-    height: 0;
-    visibility: hidden;
-}
-
-/* COMPACT VERTICAL SPACING */
-div[data-testid="stVerticalBlock"] {
-    gap: 0.35rem;
-}
-
-.stMarkdown {
-    margin-bottom: 0 !important;
-}
-
-hr {
-    margin: 0.25rem 0 !important;
-    border-color: #dce5ef;
-}
-
-/* SIDEBAR */
-[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #002b55, #004d7a);
-}
-
-[data-testid="stSidebar"] > div:first-child {
+    max-width: 1500px;
     padding-top: 1rem;
 }
-
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #002b55, #075b91);
+}
 [data-testid="stSidebar"] * {
-    color: #ffffff;
+    color: white;
 }
-
-[data-testid="stSidebar"] hr {
-    border-color: rgba(255,255,255,0.25);
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label {
-    font-size: 12px;
-}
-
-/* HEADINGS */
-h1, h2, h3, h4 {
+h1, h2, h3 {
     color: #003b70;
-    font-weight: 500;
 }
-
-h1 {
-    font-size: 1.15rem !important;
-    line-height: 0.35 !important;
-    margin: 0 !important;
-}
-
-h2 {
-    font-size: 1rem !important;
-    margin: 0 !important;
-}
-
-h3 {
-    font-size: 0.80rem !important;
-    margin: 0 !important;
-}
-
-/* TOP HEADER CONTAINER */
-div[data-testid="stVerticalBlockBorderWrapper"]:has(h1) {
-    background: linear-gradient(110deg, #002b55, #075b91) !important;
-    border: none !important;
-    border-radius: 10px;
-    padding: 0.65rem 1rem !important;
-    min-height: 92px;
-    box-shadow: 0 3px 9px rgba(0,0,0,0.08);
-    margin-bottom: 0.25rem;
-}
-
-/* HEADER TITLE AND SUBTITLE */
-div[data-testid="stVerticalBlockBorderWrapper"]:has(h1) h1 {
-    color: #ffffff !important;
-    font-size: 24px !important;
-    line-height: 1.4 !important;
-    margin: 0 0 4px 0 !important;
-}
-
-div[data-testid="stVerticalBlockBorderWrapper"]:has(h1) [data-testid="stCaptionContainer"] {
-    color: #e5f1ff !important;
-    font-size: 11px !important;
-    line-height: 1.4 !important;
-}
-
-/* NORMAL CONTENT CARDS */
-div[data-testid="stVerticalBlockBorderWrapper"] {
-    background: #ffffff;
-    border: 1px solid #e1e8f0;
-    border-radius: 9px;
-    padding: 0.45rem 0.65rem !important;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.035);
-}
-
-/* METRIC CARDS */
 div[data-testid="stMetric"] {
-    background: #ffffff;
+    background: white;
     border: 1px solid #e1e8f0;
     border-bottom: 3px solid #0876c9;
     border-radius: 8px;
-    padding: 7px 10px;
-}
-
-div[data-testid="stMetricLabel"] {
-    font-size: 12 px;
-    color: #718096;
-}
-
-div[data-testid="stMetricValue"] {
-    font-size: 19px;
-    color: #004b87;
-    font-weight: 750;
-}
-
-/* CONTENT TEXT */
-.main p {
-    font-size: 12px;
-    line-height: 1.4;
-    margin-bottom: 2px;
-}
-
-[data-testid="stCaptionContainer"] {
-    font-size: 12px;
-    line-height: 1.3;
-}
-
-/* SECTION TITLES */
-.section-heading {
-    font-size: 12px;
-    font-weight: 400;
-    color: #003b70;
-
-}
-
-.st-emotion-cache-15ialw p {
-    word-break: break-word;
-    margin-top: 0px;
-    margin-left: 0px;
-    margin-right: 0px;
-    font-size: 11px;
-}
-/* BUTTONS */
-.stButton button {
-    background: #0055a4;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-size: 11px;
-}
-
-.stButton button:hover {
-    background: #003b70;
-    color: white;
-}
-
-/* CHAT */
-[data-testid="stChatMessage"] {
-    padding: 0.25rem 0.4rem;
-}
-
-[data-testid="stChatInput"] {
-    border-radius: 8px;
-}
-
-/* FOOTER */
-.footer-text {
-    color: #64748b;
-    font-size: 12px;
-    text-align: center;
-}
-
-/* RESPONSIVE */
-@media(max-width: 768px) {
-    [data-testid="stMainBlockContainer"] {
-        padding: 0.35rem 0.5rem !important;
-    }
-}
-/* =================================
-   COMPACT FONT SIZES
-================================= */
-
-/* Main section headings */
-.main h1 {
-    font-size: 20px !important;
-}
-
-.main h2 {
-    font-size: 16px !important;
-}
-
-.main h3 {
-    font-size: 13px !important;
-}
-
-/* Header */
-div[data-testid="stVerticalBlockBorderWrapper"]:has(h1) h1 {
-    font-size: 21px !important;
-    line-height: 1.3 !important;
-}
-
-div[data-testid="stVerticalBlockBorderWrapper"]:has(h1) [data-testid="stCaptionContainer"] {
-    font-size: 10px !important;
-}
-
-/* Normal text */
-.main p,
-.main li {
-    font-size: 10px !important;
-    line-height: 1.3 !important;
-}
-
-/* Captions */
-[data-testid="stCaptionContainer"] {
-    font-size: 9px !important;
-}
-
-/* Metrics */
-[data-testid="stMetricLabel"] {
-    font-size: 9px !important;
-}
-
-[data-testid="stMetricValue"] {
-    font-size: 16px !important;
-}
-
-/* Sidebar */
-[data-testid="stSidebar"] h1 {
-    font-size: 19px !important;
-}
-
-[data-testid="stSidebar"] h2 {
-    font-size: 15px !important;
-}
-
-[data-testid="stSidebar"] p,
-[data-testid="stSidebar"] label {
-    font-size: 11px !important;
+    padding: 10px;
 }
 </style>
 """, unsafe_allow_html=True)
 
 
-# =====================================================
-# 3. SIDEBAR
-# =====================================================
+# --------------------------------------------------
+# EVENT CATEGORY DEFINITIONS
+# --------------------------------------------------
+
+CATEGORY_TERMS = {
+    "technology": [
+        "technology", "tech", "ai", "artificial intelligence",
+        "machine learning", "cloud", "coding", "robot",
+        "data", "cybersecurity", "hackathon"
+    ],
+    "career": [
+        "career", "job", "resume", "interview",
+        "internship", "alumni", "leadership",
+        "portfolio", "startup"
+    ],
+    "sports": [
+        "sport", "football", "badminton", "fitness",
+        "chess", "volleyball", "yoga", "table tennis"
+    ],
+    "cultural": [
+        "cultural", "music", "dance", "photography",
+        "theatre", "film", "art", "writing", "festival"
+    ]
+}
+
+
+# --------------------------------------------------
+# CATEGORY DETECTION
+# --------------------------------------------------
+
+def detect_category(text):
+    text = text.lower()
+
+    for category, terms in CATEGORY_TERMS.items():
+        for term in terms:
+            if re.search(
+                r"\b" + re.escape(term) + r"\b",
+                text
+            ):
+                return category
+
+    return None
+
+
+# --------------------------------------------------
+# VAGUE QUERY DETECTION
+# --------------------------------------------------
+
+def is_vague_query(query):
+    normalized = re.sub(
+        r"[^a-z\s]",
+        "",
+        query.lower()
+    ).strip()
+
+    vague_phrases = [
+        "tell me about something",
+        "tell me something",
+        "something",
+        "show me something",
+        "what is happening",
+        "anything",
+        "surprise me",
+        "show me events",
+        "what can i do",
+        "tell me about events"
+    ]
+
+    return normalized in vague_phrases
+
+
+# --------------------------------------------------
+# RECOMMENDATION QUERY DETECTION
+# --------------------------------------------------
+
+def is_recommendation_request(query):
+    normalized = query.lower()
+
+    phrases = [
+        "recommend",
+        "for me",
+        "my interests",
+        "something else",
+        "another one"
+    ]
+
+    return any(
+        phrase in normalized
+        for phrase in phrases
+    )
+
+
+# --------------------------------------------------
+# LOAD RETRIEVAL ENGINE
+# --------------------------------------------------
+
+@st.cache_resource(
+    show_spinner="Loading MiniLM model and building FAISS event index..."
+)
+def load_retriever():
+    return EventRetriever()
+
+
+# --------------------------------------------------
+# LOAD SQLITE MEMORY
+# --------------------------------------------------
+
+@st.cache_resource
+def load_memory():
+    return PreferenceMemory()
+
+
+# --------------------------------------------------
+# SIDEBAR
+# --------------------------------------------------
 
 with st.sidebar:
 
     st.image(
         "https://upload.wikimedia.org/wikipedia/en/d/d3/BITS_Pilani-Logo.svg",
-        width=95
+        width=100
     )
 
     st.subheader("BITS PILANI WILP")
-    st.caption("Campus AI Dashboard")
+    st.caption("Campus Event Discovery Assistant")
 
     st.divider()
 
-    st.markdown("**MAIN NAVIGATION**")
-
-    page = st.radio(
-        "Navigation",
-        [
-            "🏠 Home",
-            "🤖 AI Information",
-            "📅 Events",
-            "⭐ Recommendations",
-            "💬 Chat Assistant"
-        ],
-        label_visibility="collapsed"
+    user_key = st.text_input(
+        "Demo user ID",
+        value="student-demo-01",
+        help="Use a non-sensitive demo ID."
     )
-
-    st.divider()
-
-    st.markdown("**STUDENT DETAILS**")
-    st.write("Amit Kumar")
-    st.caption("Student ID: 2025AA05996")
-
-    st.divider()
-
-    st.markdown("**TECHNOLOGIES**")
-    st.caption("✓ MiniLM")
-    st.caption("✓ FAISS")
-    st.caption("✓ SQLite")
-    st.caption("✓ Streamlit")
-
-    st.divider()
-    st.caption("Academic AI & ML Project")
-
-
-# =====================================================
-# 4. TOP HEADER
-# =====================================================
-
-with st.container(border=True):
-
-    st.title("🎓 BITS Pilani WILP")
 
     st.caption(
-        "Campus Event Discovery Chatbot | "
-        "Artificial Intelligence & Machine Learning Powered "
-        "Event Discovery System"
+        "Technology: Streamlit · MiniLM · FAISS · SQLite"
+    )
+
+    st.divider()
+
+    st.markdown("**Project**")
+    st.write("P24 — Campus Event Discovery Chatbot")
+
+    st.caption(
+        "Phase I capabilities: L5 Memory and L6 Semantic Retrieval"
+    )
+
+    if st.button("Clear saved demo memory"):
+
+        load_memory().clear_user(user_key)
+
+        st.session_state.messages = []
+
+        st.success(
+            "Saved preferences and demo turns cleared."
+        )
+
+
+# --------------------------------------------------
+# APPLICATION HEADER
+# --------------------------------------------------
+
+st.title("🎓 BITS Pilani WILP")
+
+st.caption(
+    "Campus Event Discovery Chatbot | "
+    "MiniLM semantic search with persistent SQLite preferences"
+)
+
+
+# --------------------------------------------------
+# INITIALIZE BACKEND
+# --------------------------------------------------
+
+try:
+
+    retriever = load_retriever()
+    memory = load_memory()
+
+except Exception as exc:
+
+    st.error(
+        "The retrieval backend could not start. "
+        "Install requirements and check model download/network access."
+    )
+
+    st.exception(exc)
+    st.stop()
+
+
+# --------------------------------------------------
+# DASHBOARD METRICS
+# --------------------------------------------------
+
+categories = retriever.categories()
+
+preferences = memory.get_categories(user_key)
+
+m1, m2, m3, m4 = st.columns(4)
+
+m1.metric(
+    "Indexed events",
+    len(retriever.events)
+)
+
+m2.metric(
+    "Embedding model",
+    "MiniLM-L6-v2"
+)
+
+m3.metric(
+    "Search index",
+    "FAISS"
+)
+
+m4.metric(
+    "Saved preferences",
+    len(preferences)
+)
+
+
+# --------------------------------------------------
+# SYSTEM INFORMATION
+# --------------------------------------------------
+
+left, right = st.columns([1.15, 1])
+
+with left:
+
+    with st.container(border=True):
+
+        st.subheader("🧠 How the assistant works")
+
+        st.write(
+            "Your query is embedded with MiniLM. "
+            "FAISS ranks event descriptions by vector similarity. "
+            "The assistant uses SQLite to retain event-category "
+            "preferences across turns and app restarts."
+        )
+
+        st.caption(
+            "L5: SQLite preference memory | "
+            "L6: MiniLM embeddings + FAISS vector retrieval"
+        )
+
+
+with right:
+
+    with st.container(border=True):
+
+        st.subheader("⭐ Remembered interests")
+
+        if preferences:
+
+            st.write(", ".join(preferences))
+
+        else:
+
+            st.write(
+                "No saved interests yet. Tell the assistant "
+                "what kinds of events you like."
+            )
+
+        st.caption(
+            "Preferences are scoped to the demo user ID "
+            "entered in the sidebar."
+        )
+
+
+# --------------------------------------------------
+# CHATBOT INTERFACE
+# --------------------------------------------------
+
+st.subheader("💬 Campus AI Assistant")
+
+st.caption(
+    "Try: 'I am interested in technology events.' "
+    "Then ask 'Recommend something for me.'"
+)
+
+
+# --------------------------------------------------
+# CHAT HISTORY
+# --------------------------------------------------
+
+if "messages" not in st.session_state:
+
+    st.session_state.messages = memory.recent_turns(
+        user_key
     )
 
 
-# =====================================================
-# 5. SYSTEM OVERVIEW
-# =====================================================
+for msg in st.session_state.messages[-12:]:
 
-st.markdown(
-    '<p class="section-heading">📊 SYSTEM OVERVIEW</p>',
-    unsafe_allow_html=True
+    with st.chat_message(msg["role"]):
+
+        st.markdown(msg["content"])
+
+
+# --------------------------------------------------
+# PROCESS USER QUERY
+# --------------------------------------------------
+
+query = st.chat_input(
+    "Ask about campus events, or tell me what you are interested in..."
 )
 
-m1, m2, m3, m4 = st.columns(4, gap="small")
 
-with m1:
-    st.metric("Total Events", "40")
+if query:
 
-with m2:
-    st.metric("AI Model", "MiniLM")
+    # Save user query
+    st.session_state.messages.append({
+        "role": "user",
+        "content": query
+    })
 
-with m3:
-    st.metric("Search Engine", "FAISS")
+    memory.save_turn(
+        user_key,
+        "user",
+        query
+    )
 
-with m4:
-    st.metric("Memory", "SQLite")
+    # Detect vague and recommendation queries
+    vague_query = is_vague_query(query)
 
+    recommendation_request = is_recommendation_request(
+        query
+    )
 
-# =====================================================
-# 6. INTELLIGENCE & TECHNOLOGY
-# =====================================================
+    # Update category memory only for meaningful, non-vague queries
+    detected = detect_category(query)
 
-st.markdown(
-    '<p class="section-heading">🧠 INTELLIGENCE & TECHNOLOGY</p>',
-    unsafe_allow_html=True
-)
-c1, c2 = st.columns(2, gap="small")
-with c1:
-   with st.container(border=True):
+    if detected and not vague_query:
 
-        st.subheader("🤖 Artificial Intelligence")
-
-        st.write(
-            "Understands student queries and helps "
-            "students discover campus events through "
-            "natural language conversations."
+        memory.remember_category(
+            user_key,
+            detected
         )
 
-        st.caption(
-            "NLP • Semantic Search • Conversational AI"
-        )
-        st.subheader("🧠 Machine Learning") 
-        st.write(
-            "Identifies similar events using embeddings "
-            "and supports relevant event recommendations."
-        )
-        st.caption(
-            "Sentence Embeddings • Similarity Matching"
-        )
-with c2:
-    with st.container(border=True):
+    current_preferences = memory.get_categories(
+        user_key
+    )
 
-        st.subheader("📚 Project Overview")
+    # --------------------------------------------------
+    # VAGUE QUERY HANDLING
+    # --------------------------------------------------
 
-        st.write(
-            "An AI-powered platform that helps students "
-            "discover university events through natural "
-            "language queries and semantic search."
+    if vague_query:
+
+        results = []
+
+        response = (
+            "I'd be happy to help you discover campus events! "
+            "Could you clarify what type of event interests you? "
+            "For example, technology workshops, sports activities, "
+            "cultural events, or career development sessions."
         )
 
-        st.markdown("**Discover campus activities**")
+    else:
 
-        st.caption("🎯 Technology Events  •  🤖 AI Workshops")
-        st.caption("💼 Career Seminars  •  🎭 Cultural Festivals")
-        st.caption("⚽ Sports Activities  •  ❤️ Health Programs")
+        # --------------------------------------------------
+        # SEMANTIC RETRIEVAL
+        # --------------------------------------------------
 
+        retrieval_query = query
 
+        if recommendation_request and current_preferences:
 
-# =====================================================
-# 7. PROJECT OVERVIEW AND CHATBOT
-# =====================================================
+            retrieval_query += (
+                " "
+                + " ".join(current_preferences)
+                + " events"
+            )
 
-with st.container(border=True):
-
-        st.subheader("💬 Campus AI Assistant")
-
-        st.caption(
-            "Ask questions about workshops, events and seminars."
+        results = retriever.search(
+            retrieval_query,
+            k=5
         )
 
-        if "messages" not in st.session_state:
-            st.session_state.messages = []
+        # --------------------------------------------------
+        # MEMORY-BASED RECOMMENDATION FALLBACK
+        # --------------------------------------------------
 
-        for message in st.session_state.messages[-4:]:
+        if (
+            not results
+            and recommendation_request
+            and current_preferences
+        ):
 
-            with st.chat_message(message["role"]):
-                st.write(message["content"])
+            results = retriever.search(
+                "campus events "
+                + " ".join(current_preferences),
+                k=5
+            )
 
-        query = st.chat_input(
-            "Ask about campus events..."
-        )
+        # --------------------------------------------------
+        # GENERATE RESPONSE
+        # --------------------------------------------------
 
-        if query:
+        if results:
 
-            st.session_state.messages.append({
-                "role": "user",
-                "content": query
-            })
+            lines = [
+                "Here are the most relevant events "
+                "I found using semantic retrieval:"
+            ]
 
-            q = query.lower()
+            for event in results[:5]:
 
-            if "ai" in q or "artificial intelligence" in q:
-
-                response = (
-                    "AI Events:\n"
-                    "- AI Seminar\n"
-                    "- Generative AI Talk\n"
-                    "- ML Research Symposium"
+                lines.append(
+                    f"- **{event['title']}** "
+                    f"({event['category'].title()}) — "
+                    f"{event['description']} "
+                    f"\n  Date: {event['event_date']} "
+                    f"| Venue: {event['venue']} "
+                    f"| Source: `{event['event_id']}` "
+                    f"| Similarity: {event['similarity']:.3f}"
                 )
 
-            elif "career" in q:
+            response = "\n".join(lines)
 
-                response = (
-                    "Career Events:\n"
-                    "- Career Guidance Seminar\n"
-                    "- Resume Building Workshop\n"
-                    "- Coding Interview Preparation"
-                )
+        else:
 
-            elif "technology" in q or "tech" in q:
+            response = (
+                "I could not find a close match in the event catalogue. "
+                "Try a category or describe the activity you want."
+            )
 
-                response = (
-                    "Technology Events:\n"
-                    "- Technology Innovation Summit\n"
-                    "- Cloud Computing Workshop"
-                )
+    # --------------------------------------------------
+    # SHOW REMEMBERED PREFERENCES
+    # --------------------------------------------------
 
-            elif "music" in q or "cultural" in q:
+    if current_preferences:
 
-                response = (
-                    "Cultural Activities:\n"
-                    "- Music Festival\n"
-                    "- Cultural Celebration"
-                )
+        response += (
+            "\n\n**Remembered interests:** "
+            + ", ".join(current_preferences)
+        )
 
-            elif "sport" in q:
+    response += (
+        "\n\n*You can ask a follow-up; your saved category "
+        "preferences are retained in SQLite.*"
+    )
 
-                response = (
-                    "Sports Activities:\n"
-                    "- Annual Sports Meet\n"
-                    "- Fitness and Wellness Program"
-                )
+    # --------------------------------------------------
+    # SAVE ASSISTANT RESPONSE
+    # --------------------------------------------------
 
-            else:
+    st.session_state.messages.append({
+        "role": "assistant",
+        "content": response
+    })
 
-                response = (
-                    "I can help you discover AI workshops, "
-                    "technology events, career seminars, "
-                    "cultural activities and sports programs. "
-                    "Connect your FAISS backend for live event retrieval."
-                )
+    memory.save_turn(
+        user_key,
+        "assistant",
+        response
+    )
 
-            st.session_state.messages.append({
-                "role": "assistant",
-                "content": response
-            })
+    st.rerun()
 
-            st.rerun()
 
-        if st.session_state.messages:
+# --------------------------------------------------
+# EVENT CATALOGUE
+# --------------------------------------------------
 
-            if st.button("Clear Chat"):
-                st.session_state.messages = []
-                st.rerun()
+with st.expander("📅 Browse the event catalogue"):
 
-with st.container(border=True):
+    selected = st.selectbox(
+        "Filter by category",
+        ["all"] + categories
+    )
 
-        st.subheader("💡 Sample Queries")
+    rows = (
+        retriever.events
+        if selected == "all"
+        else [
+            event
+            for event in retriever.events
+            if event["category"] == selected
+        ]
+    )
 
-        st.caption("• Any AI workshops? • Technology events this   week • Career guidance seminars • Recommend events")
-# =====================================================
-# 8. FOOTER
-# =====================================================
+    st.dataframe(
+        rows,
+        use_container_width=True,
+        hide_index=True
+    )
+
+
+# --------------------------------------------------
+# DEMONSTRATION SCENARIOS
+# --------------------------------------------------
+
+with st.expander("🧪 Demonstration scenarios"):
+
+    st.markdown("""
+    1. **Technology discovery:** "Find AI and cloud workshops."
+
+    2. **Career discovery:** "Show me resume and interview events."
+
+    3. **Sports discovery:** "What sports activities are available?"
+
+    4. **Cultural discovery:** "Find music and art events."
+
+    5. **Multi-turn memory:** "I like technology events." →
+       "Recommend something for me."
+
+    6. **Vague query:** "Tell me about something."
+
+    7. **Out-of-catalogue test:** "Find a deep-sea submarine event."
+    """)
+
+
+# --------------------------------------------------
+# FOOTER
+# --------------------------------------------------
 
 st.divider()
 
 st.caption(
-    "🎓 BITS Pilani WILP  |  Developed by Amit Kumar  |  "
-    "Student ID: 2025AA05996  |  "
-    "Streamlit • FAISS • MiniLM • SQLite  |  © 2026"
+    "BITS Pilani WILP | P24 Campus Event Discovery Chatbot | "
+    "Synthetic demonstration dataset — replace with authorized "
+    "campus event data before final submission."
 )
 

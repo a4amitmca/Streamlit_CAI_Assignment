@@ -1,51 +1,41 @@
-title,category,date,venue,description
-AI Seminar,Technology,2026-12-10,Auditorium,Machine learning and artificial intelligence trends
-Python Workshop,Technology,2026-12-12,Lab 3,Hands on Python programming for beginners
-Hackathon 2026,Technology,2026-12-15,Innovation Center,24 hour coding competition
-Music Night,Cultural,2026-12-18,Open Ground,Live music performances by student bands
-Dance Festival,Cultural,2026-12-20,Main Stage,Inter college dance competition
-Startup Talk,Business,2026-12-22,Conference Hall,Entrepreneurship and startup journey
-Robotics Workshop,Technology,2026-12-24,Engineering Block,Build and program robots
-Data Science Meetup,Technology,2026-12-26,Seminar Hall,Discussion on data analytics and AI
-Photography Contest,Arts,2026-12-28,Art Center,Photography exhibition and competition
-Career Guidance Seminar,Career,2026-12-30,Auditorium,Career planning and resume building
-Cloud Computing Workshop,Technology,2027-01-02,Lab 1,Introduction to AWS Azure and cloud services
-Cybersecurity Bootcamp,Technology,2027-01-04,CSE Block,Ethical hacking and security practices
-ML Research Symposium,Technology,2027-01-06,Research Center,Latest research in machine learning
-Generative AI Talk,Technology,2027-01-08,Auditorium,Applications of generative AI and LLMs
-Blockchain Seminar,Technology,2027-01-10,Conference Hall,Blockchain and cryptocurrency fundamentals
-Web Development Hackathon,Technology,2027-01-12,Innovation Center,Create modern web applications
-Mobile App Workshop,Technology,2027-01-14,Lab 2,Android and Flutter app development
-Game Development Session,Technology,2027-01-16,Lab 4,Introduction to Unity game development
-Coding Interview Prep,Career,2027-01-18,Seminar Hall,Preparation for software interviews
-Resume Building Workshop,Career,2027-01-20,Placement Cell,Professional resume writing skills
-Finance Literacy Workshop,Business,2027-01-22,Conference Hall,Personal finance and investing basics
-Stock Market Seminar,Business,2027-01-24,Seminar Hall,Basics of equity markets and trading
-Entrepreneurship Summit,Business,2027-01-26,Main Auditorium,Meet successful startup founders
-Marketing Strategies Talk,Business,2027-01-28,Conference Hall,Modern digital marketing techniques
-Leadership Development Program,Business,2027-01-30,Auditorium,Leadership and management skills
-Drama Competition,Cultural,2027-02-01,Main Stage,Inter college theatre event
-Classical Music Evening,Cultural,2027-02-03,Open Air Theatre,Live classical music performances
-DJ Night,Cultural,2027-02-05,Open Ground,Entertainment and music event
-Art Exhibition,Arts,2027-02-07,Art Center,Student artwork showcase
-Creative Writing Workshop,Arts,2027-02-09,Library Hall,Improve creative writing skills
-Painting Competition,Arts,2027-02-11,Art Center,Campus painting challenge
-Film Appreciation Club Meet,Arts,2027-02-13,Media Room,Discussion on classic cinema
-Cricket Tournament,Sports,2027-02-15,Sports Ground,Inter department cricket competition
-Football Championship,Sports,2027-02-17,Football Ground,Campus football tournament
-Basketball League,Sports,2027-02-19,Indoor Stadium,Basketball matches between teams
-Chess Tournament,Sports,2027-02-21,Student Activity Center,Competitive chess competition
-Yoga and Wellness Session,Health,2027-02-23,Wellness Center,Yoga and mental wellness practices
-Mental Health Awareness Talk,Health,2027-02-25,Auditorium,Stress management and mental health
-Blood Donation Camp,Health,2027-02-27,Medical Center,Community blood donation drive
-Nutrition and Fitness Workshop,Health,2027-03-01,Gym Complex,Healthy lifestyle and fitness guidance
-AI Seminar,Technology,2026-12-10,Auditorium,Machine learning and AI trends
-Python Workshop,Technology,2026-12-12,Lab 3,Hands on Python programming
-Hackathon,Technology,2026-12-15,Innovation Center,24 hour coding challenge
-Music Night,Cultural,2026-12-18,Open Ground,Live music performances
-Dance Festival,Cultural,2026-12-20,Main Stage,Dance competition
-Startup Talk,Business,2026-12-22,Conference Hall,Entrepreneurship session
-Robotics Workshop,Technology,2026-12-24,Engineering Block,Robotics and automation
-Data Science Meetup,Technology,2026-12-26,Seminar Hall,Discussion on data science
-Photography Contest,Arts,2026-12-28,Art Center,Photography exhibition
-Career Guidance Seminar,Career,2026-12-30,Auditorium,Career planning and resume building
+event_id,title,category,description,event_date,venue
+EV001,Technology Innovation Summit,technology,"A campus summit featuring emerging technologies, product innovation and student projects.",2026-12-12,Auditorium
+EV002,Cloud Computing Workshop,technology,"Hands-on introduction to cloud platforms, deployment and scalable applications.",2026-12-15,Computer Lab 2
+EV003,Generative AI Seminar,technology,"A seminar exploring generative AI, responsible use and practical applications.",2026-12-18,Seminar Hall
+EV004,Machine Learning Bootcamp,technology,"Practical machine learning sessions covering data preparation, models and evaluation.",2026-12-20,Innovation Lab
+EV005,Cybersecurity Awareness Day,technology,"Learn about online safety, secure passwords, phishing awareness and cyber hygiene.",2026-12-22,Virtual
+EV006,Python Programming Clinic,technology,A beginner-friendly coding clinic with Python exercises and debugging practice.,2026-12-27,Computer Lab 1
+EV007,Data Science Career Talk,career,"Industry speakers discuss data science roles, skills and career pathways.",2026-12-13,Seminar Hall
+EV008,Resume Building Workshop,career,"Improve your resume with practical guidance on structure, projects and impact statements.",2026-12-16,Virtual
+EV009,Technical Interview Preparation,career,"Practice technical interview questions, problem solving and communication skills.",2026-12-19,Virtual
+EV010,Alumni Networking Session,career,"Connect with alumni and learn about career journeys, roles and professional growth.",2026-12-23,Auditorium
+EV011,Startup and Entrepreneurship Meet,career,"Explore startup ideas, validation, pitching and early-stage entrepreneurship.",2026-12-28,Innovation Lab
+EV012,Annual Sports Meet,sports,"A campus sports event with team competitions, athletics and recreational games.",2026-12-14,Sports Ground
+EV013,Badminton Tournament,sports,Students compete in singles and doubles badminton matches.,2026-12-17,Indoor Court
+EV014,Fitness and Wellness Session,sports,"A guided session about fitness routines, movement and general wellbeing.",2026-12-21,Sports Ground
+EV015,Chess Championship,sports,A friendly chess tournament for players of different experience levels.,2026-12-26,Common Room
+EV016,Music Festival,cultural,Live student music performances across multiple genres.,2026-12-11,Open Amphitheatre
+EV017,Cultural Celebration,cultural,"Celebrate campus diversity through performances, art and student activities.",2026-12-24,Auditorium
+EV018,Photography Exhibition,cultural,A student photography showcase featuring campus life and creative perspectives.,2026-12-29,Gallery
+EV019,Creative Writing Circle,cultural,"A collaborative session for poetry, short stories and creative writing.",2026-12-30,Library
+EV020,Campus Theatre Evening,cultural,Student theatre performances and a discussion with the cast.,2026-12-31,Open Amphitheatre
+EV021,Research Poster Showcase,technology,"Students present research posters and discuss methods, findings and future work.",2026-12-10,Research Block
+EV022,Robotics Demonstration,technology,"Explore student-built robots, sensors, automation and practical demonstrations.",2027-01-03,Innovation Lab
+EV023,Open Source Contribution Workshop,technology,Learn how to find beginner-friendly issues and contribute to open source projects.,2027-01-05,Computer Lab 2
+EV024,Database Design Masterclass,technology,"Understand relational database design, SQL queries and data integrity.",2027-01-07,Computer Lab 1
+EV025,UI UX Design Sprint,technology,"A collaborative design sprint covering user research, wireframes and prototyping.",2027-01-09,Design Studio
+EV026,Product Management Q&A,career,"Ask product managers about roadmaps, prioritization and cross-functional work.",2027-01-04,Virtual
+EV027,Internship Search Clinic,career,"Plan an internship search, identify opportunities and prepare application materials.",2027-01-06,Virtual
+EV028,Leadership Skills Workshop,career,"Practice teamwork, communication and decision-making through guided activities.",2027-01-08,Seminar Hall
+EV029,Football Friendly,sports,A friendly inter-team football match focused on participation and teamwork.,2027-01-02,Sports Ground
+EV030,Yoga and Mindfulness,sports,A beginner-friendly guided yoga and mindfulness activity.,2027-01-10,Activity Room
+EV031,Table Tennis Open,sports,An open table tennis event with friendly matches and skill challenges.,2027-01-12,Indoor Court
+EV032,Dance Showcase,cultural,Student dance groups perform a range of styles and choreographies.,2027-01-01,Open Amphitheatre
+EV033,Film Appreciation Club,cultural,A screening and discussion exploring storytelling and filmmaking techniques.,2027-01-11,Seminar Hall
+EV034,Art and Illustration Workshop,cultural,Try illustration techniques and share creative work in a guided workshop.,2027-01-13,Art Room
+EV035,Public Speaking Practice,career,"Build confidence through short speeches, feedback and presentation exercises.",2027-01-14,Seminar Hall
+EV036,Data Visualization Lab,technology,Create clear visual stories from data using charts and dashboards.,2027-01-15,Computer Lab 2
+EV037,Hackathon Orientation,technology,"Learn the format, team formation tips and preparation guidance for a campus hackathon.",2027-01-16,Virtual
+EV038,Volleyball Tournament,sports,A campus volleyball tournament with team-based matches.,2027-01-17,Sports Ground
+EV039,Classical Music Workshop,cultural,An introductory workshop on classical music appreciation and performance.,2027-01-18,Music Room
+EV040,Career Portfolio Review,career,"Get feedback on your portfolio, project descriptions and professional presentation.",2027-01-19,Virtual
