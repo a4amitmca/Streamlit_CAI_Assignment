@@ -6,7 +6,7 @@ from retrieval import EventRetriever
 
 
 # --------------------------------------------------
-# PAGE CONFIGURATION
+# PAGE CONFIGURATION  
 # --------------------------------------------------
 
 st.set_page_config(
@@ -17,7 +17,7 @@ st.set_page_config(
 
 
 # --------------------------------------------------
-# CUSTOM STYLING
+# CUSTOM STYLING   
 # --------------------------------------------------
 
 st.markdown("""
@@ -52,7 +52,7 @@ div[data-testid="stMetric"] {
 
 
 # --------------------------------------------------
-# EVENT CATEGORY DEFINITIONS
+# EVENT CATEGORY DEFINITIONS  
 # --------------------------------------------------
 
 CATEGORY_TERMS = {
@@ -78,7 +78,7 @@ CATEGORY_TERMS = {
 
 
 # --------------------------------------------------
-# CATEGORY DETECTION
+# CATEGORY DETECTION  
 # --------------------------------------------------
 
 def detect_category(text):
