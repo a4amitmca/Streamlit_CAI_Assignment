@@ -3,7 +3,7 @@
 ## Implemented capabilities
 - **L1–L3 conversation workflow:** Streamlit chat UI, input handling, response construction, session-level dialogue display and error handling.
 - **L5 memory:** SQLite stores user-scoped event-category preferences and recent conversation turns. Preferences persist across app restarts.
-- **L6 semantic retrieval:** `sentence-transformers/all-MiniLM-L6-v2` creates normalized sentence embeddings; FAISS `IndexFlatIP` ranks the event descriptions by cosine similarity (inner product on normalized vectors).
+- **L6 semantic retrieval:** `sentence-transformers/all-MiniLM-L6-v2` creates normalized sentence embeddings ; FAISS `IndexFlatIP` ranks the event descriptions by cosine similarity (inner product on normalized vectors).
 
 ## Project structure
 - `app.py` — Streamlit interface and conversation orchestration
