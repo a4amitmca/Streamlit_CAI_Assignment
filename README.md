@@ -12,7 +12,7 @@
 - `data/events.csv` — 40 synthetic sample campus events
 - `tests/test_memory.py` — SQLite persistence and isolation tests
 
-## Run locally
+## Run locally python code
 Python 3.10 or 3.11 is recommended.
 
 ```bash
