@@ -59,7 +59,7 @@ class EventRetriever:
             # Reject weak semantic matches
             if float(score) < min_similarity:
                 continue
-
+            # FAISS returns a vector position, which matches the event's CSV row order.
             event = self.events[int(idx)].copy()
 
             if category and event["category"] != category:
