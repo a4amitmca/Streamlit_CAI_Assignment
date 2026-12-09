@@ -31,6 +31,11 @@ class EventRetriever:
         self.vectors = vectors
 
     def search(self, query, k=5, category=None, min_similarity=0.40):
+        """Rank up to k event candidates and return those that pass the filters.
+
+        The similarity cutoff and optional category filter can reduce the
+        number of results returned.
+        """
         if not query or not query.strip():
             return []
 
