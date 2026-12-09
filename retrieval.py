@@ -24,6 +24,8 @@ class EventRetriever:
             self.documents, convert_to_numpy=True, normalize_embeddings=True,
             show_progress_bar=False
         ).astype("float32")
+        # Event and query vectors are unit-normalized, so their inner product
+        # equals cosine similarity.
         self.index = faiss.IndexFlatIP(vectors.shape[1])
         self.index.add(vectors)
         self.vectors = vectors
